@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/logo-printai.webp">
+<title>Printai — impressão 3D perto de você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#faf9fc;--surface:#ffffff;--surface2:#f3f0fa;--ink:#1d1430;--muted:#5d5470;
+--line:#e6e0f2;--violet:#6d28d9;--violet-deep:#3b1478;--pink:#ec4899;--blue:#2563eb;
+--ok:#0e7a4f;--warn:#b45309;--danger:#c0263c;--shadow:0 18px 45px rgba(59,20,120,.10);
+--grad:linear-gradient(100deg,#6d28d9 0%,#ec4899 52%,#2563eb 100%);
+}
+@media (prefers-color-scheme:dark){
+:root{--bg:#120b22;--surface:#1c1332;--surface2:#251a42;--ink:#f4f0ff;--muted:#b9aed4;
+--line:#372a5c;--violet:#a78bfa;--violet-deep:#c4b5fd;--ok:#4ade80;--warn:#fbbf24;--danger:#fb7185;
+--shadow:0 18px 45px rgba(0,0,0,.45);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque",Manrope,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+img{max-width:100%;display:block}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;min-height:44px;text-align:left}
+.brand img{width:40px;height:40px;object-fit:cover;border-radius:12px;background:#fff}
+.brand b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;letter-spacing:-.02em}
+.brand small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{background:none;border:0;padding:10px 12px;min-height:44px;border-radius:999px;font-weight:700;color:var(--muted)}
+.nav button:hover{color:var(--ink);background:var(--surface2)}
+.nav .nav-cta{background:var(--grad);color:#fff;padding:10px 18px}
+.nav .nav-cta:hover{color:#fff;filter:brightness(1.07)}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 20px 70px}
+.screen{display:none;animation:rise .35s ease both}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}html{scroll-behavior:auto}}
+.step{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:620px;margin-top:14px}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;text-decoration:none}
+.btn:hover{border-color:var(--violet)}
+.btn-main{background:var(--grad);color:#fff;border:0;box-shadow:0 12px 28px rgba(109,40,217,.28)}
+.btn-main:hover{filter:brightness(1.07);color:#fff}
+.btn-ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn-small{min-height:44px;padding:9px 18px;font-size:.92rem}
+.btn-danger{color:var(--danger)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:26px 0 10px}
+.hero-logo{background:#fff;border-radius:36px;box-shadow:var(--shadow);padding:8px}
+.hero-logo img{border-radius:30px;aspect-ratio:1;object-fit:cover;width:100%}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.proof{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.proof b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;margin-bottom:4px}
+.proof span{color:var(--muted);font-size:.92rem}
+.hero-photo{margin-top:22px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-photo img{width:100%;height:340px;object-fit:cover}
+.choices{display:grid;gap:16px;margin-top:34px}
+.choices-3{grid-template-columns:repeat(3,1fr)}
+.choices-2{grid-template-columns:repeat(2,1fr)}
+.choice{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:26px;min-height:44px;transition:border-color .15s,transform .15s}
+.choice:hover{border-color:var(--violet);transform:translateY(-2px)}
+.choice .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:var(--surface2);margin-bottom:16px}
+.choice b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;display:block;margin-bottom:6px}
+.choice span{color:var(--muted);display:block}
+.choice .go{margin-top:16px;font-weight:800;color:var(--violet)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.narrow{max-width:560px;margin:0 auto}
+.wide-narrow{max-width:760px;margin:0 auto}
+.tabs{display:flex;background:var(--surface2);border-radius:999px;padding:5px;margin:26px 0}
+.tabs button{flex:1;border:0;background:none;padding:11px;min-height:48px;border-radius:999px;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(59,20,120,.14)}
+label.field{display:block;font-weight:700;margin:18px 0 7px}
+label.field:first-of-type{margin-top:0}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;padding:13px 16px;min-height:52px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 22%,transparent)}
+.hint{font-size:.88rem;color:var(--muted);margin-top:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:16px;padding:16px;margin-top:18px;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--violet)}
+.radio-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:7px}
+.radio-row label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:700;min-height:52px}
+.radio-row input{width:20px;height:20px;accent-color:var(--violet);flex:none}
+.filebox{border:1.5px dashed var(--violet);border-radius:20px;padding:22px;text-align:center;background:var(--surface2);margin-top:7px}
+.filebox input{margin-top:12px;max-width:100%}
+.back{margin-bottom:22px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.guide-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.guide-card img{width:100%;height:210px;object-fit:cover}
+.guide-card .body{padding:22px}
+.guide-card h3{font-size:1.35rem;margin-bottom:8px}
+.guide-card p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.guide-card p b{color:var(--ink)}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--surface2);color:var(--violet-deep);font-size:.78rem;font-weight:800;letter-spacing:.04em;margin-bottom:12px}
+.note{border-radius:20px;padding:18px 20px;margin-top:22px;font-weight:600}
+.note-warn{background:color-mix(in srgb,var(--warn) 13%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line))}
+.note-ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 38%,var(--line))}
+.note-info{background:var(--surface2);border:1px solid var(--line)}
+.list{display:grid;gap:16px;margin-top:30px}
+.record{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.record h3{font-size:1.25rem;margin-bottom:6px}
+.record .meta{color:var(--muted);font-size:.93rem}
+.record .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.status{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;background:color-mix(in srgb,var(--blue) 14%,var(--surface));color:var(--blue)}
+.maker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;align-items:start}
+.maker{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;overflow:hidden}
+.maker img{width:100%;height:170px;object-fit:cover}
+.maker .body{padding:22px}
+.maker h3{font-size:1.3rem}
+.seals{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.seal{font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--violet-deep)}
+.price{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;display:grid;gap:6px;font-size:.93rem}
+.price div{display:flex;justify-content:space-between;gap:12px}
+.price span{color:var(--muted)}
+.price .total{font-size:1.15rem;font-weight:800;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.price .total span{color:var(--ink)}
+.timeline{display:flex;gap:0;margin:30px 0 6px;flex-wrap:wrap}
+.tl{flex:1;min-width:110px;text-align:center;position:relative;padding-top:26px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.tl::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:var(--line)}
+.tl::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:var(--surface);border:3px solid var(--line)}
+.tl.done{color:var(--ink)}
+.tl.done::before{background:var(--grad)}
+.tl.done::after{border-color:var(--pink);background:var(--pink)}
+.chat{display:grid;gap:12px;margin:8px 0 18px}
+.msg{max-width:78%;padding:13px 17px;border-radius:20px;background:var(--surface2)}
+.msg.me{justify-self:end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.msg.them{justify-self:start;border-bottom-left-radius:6px}
+.msg small{display:block;font-size:.72rem;font-weight:800;opacity:.75;margin-bottom:3px}
+.chat-send{display:flex;gap:10px}
+.chat-send input{flex:1}
+.evidence img{width:100%;height:320px;object-fit:cover;border-radius:20px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.kv div{background:var(--surface2);border-radius:16px;padding:14px 16px}
+.kv b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:3px}
+.stars{display:flex;gap:6px;margin:10px 0 4px}
+.stars button{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:1.25rem;color:var(--muted)}
+.stars button.on{color:var(--pink);border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,var(--surface))}
+.searchbar{margin-top:30px}
+.pattern-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.pattern{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;text-align:left;width:100%}
+.pattern:hover{border-color:var(--violet)}
+.pattern h3{font-size:1.15rem;margin-bottom:6px}
+.pattern p{color:var(--muted);font-size:.92rem}
+.pattern .detail{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.pattern.open .detail{display:block}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative}
+.flow b{font-family:"Bricolage Grotesque",sans-serif;display:block;margin-bottom:6px}
+.flow span{color:var(--muted);font-size:.92rem}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.sec-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+.sec-card h3{font-size:1.2rem;margin-bottom:14px}
+.sec-card ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:9px}
+.sec-card ul b{color:var(--ink)}
+.audit{display:grid;gap:0;margin-top:8px}
+.audit div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.audit div:last-child{border-bottom:0}
+.audit span{color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:999px;font-weight:800;z-index:50;transition:transform .3s ease;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+.toast.on{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;color:var(--muted);font-size:.9rem}
+footer img{width:44px;height:44px;object-fit:cover;border-radius:12px;margin:0 auto 10px;background:#fff}
+.empty{border:1.5px dashed var(--line);border-radius:24px;padding:34px;text-align:center;color:var(--muted);margin-top:30px}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px}
+.hero-logo{max-width:340px}
+.choices-3,.guide-grid,.maker-grid,.pattern-grid,.proofs{grid-template-columns:1fr}
+.choices-2,.grid2,.grid3,.sec-grid,.flow{grid-template-columns:1fr}
+.kv{grid-template-columns:1fr}
+.nav button:not(.nav-cta){display:none}
+.brand small{display:none}
+.hero-photo img{height:220px}
+.evidence img{height:230px}
+.msg{max-width:90%}
+.wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-in">
+<button class="brand" data-go="inicio" aria-label="Printai, voltar ao início">
+<img src="assets/logo-printai.webp" alt="">
+<span><b>Printai</b><small>impressão 3D perto de você</small></span>
+</button>
+<nav class="nav" aria-label="Navegação principal">
+<button data-go="guia">Guia visual</button>
+<button data-go="biblioteca">Biblioteca</button>
+<button data-go="seguranca">Segurança</button>
+<button class="nav-cta" data-go="conta">Entrar</button>
+</nav>
+</div>
+</header>
+<main class="wrap">
+
+<section class="screen on" id="tela-inicio">
+<div class="hero">
+<div>
+<p class="step">Rede local de impressão 3D guiada</p>
+<h1>Você não precisa de impressora. <span class="grad-text">Precisa da peça pronta.</span></h1>
+<p class="lede">O Printai conecta você a quem tem impressora parada no bairro e a quem modela sua ideia, com preço aberto e prova da peça antes de liberar o pagamento.</p>
+<div class="hero-actions">
+<button class="btn btn-main" data-go="conta">Criar conta grátis</button>
+<button class="btn" data-go="conta">Já tenho conta</button>
+</div>
+<p class="hint" style="margin-top:16px">Demonstração de vitrine: todos os dados desta página são fictícios.</p>
+</div>
+<div class="hero-logo"><img src="assets/logo-printai.webp" alt="Logo do Printai: letra P tridimensional em camadas roxas, rosas e azuis"></div>
+</div>
+<div class="proofs">
+<div class="proof"><b>Preço aberto</b><span>Material, máquina, acabamento, entrega e taxa separados. Nada de orçamento misterioso.</span></div>
+<div class="proof"><b>Evidência antes de pagar</b><span>Foto com paquímetro, medidas e embalagem. Você aprova, depois o pagamento é liberado.</span></div>
+<div class="proof"><b>Maker do bairro</b><span>Retirada perto de você, sem frete caro, e fila econômica com sobra de filamento.</span></div>
+</div>
+<div class="hero-photo"><img src="assets/filamentos.jpg" alt="Carretéis de filamento coloridos ao lado de peças impressas em 3D"></div>
+<div class="row" style="margin-top:26px;justify-content:center">
+<button class="btn btn-small" data-go="guia">Guia visual</button>
+<button class="btn btn-small" data-go="biblioteca">Biblioteca de padrões</button>
+<button class="btn btn-small" data-go="seguranca">Segurança do Printai</button>
+</div>
+</section>
+
+<section class="screen" id="tela-conta">
+<div class="narrow">
+<button class="btn btn-ghost btn-small back" data-go="inicio">← Voltar</button>
+<p class="step">Sua conta</p>
+<h2>Como você quer entrar?</h2>
+<div class="tabs" role="tablist" aria-label="Criar conta ou entrar">
+<button id="tab-criar" class="on" data-auth="criar">Criar conta</button>
+<button id="tab-entrar" data-auth="entrar">Já tenho conta</button>
+</div>
+<form class="card" id="form-conta">
+<div id="campo-nome">
+<label class="field" for="conta-nome">Seu nome</label>
+<input type="text" id="conta-nome" value="Pessoa de Exemplo" autocomplete="name">
+</div>
+<label class="field" for="conta-email">E-mail</label>
+<input type="email" id="conta-email" value="exemplo@printai.demo" autocomplete="email">
+<label class="field" for="conta-senha">Senha</label>
+<input type="password" id="conta-senha" value="demonstracao" autocomplete="current-password">
+<p class="hint">Na versão real: senha com hash Argon2id, sessão segura e passkey opcional. Aqui, nada sai da sua tela.</p>
+<button class="btn btn-main" type="submit" id="btn-conta" style="width:100%;margin-top:22px">Criar conta e continuar</button>
+</form>
+</div>
+</section>
+
+<section class="screen" id="tela-papel">
+<button class="btn btn-ghost btn-small back" data-go="conta">← Voltar</button>
+<p class="step">Passo 1 de 3</p>
+<h2>O que você quer fazer hoje?</h2>
+<p class="lede">Escolha seu papel. Você pode mudar depois, sem refazer a conta.</p>
+<div class="choices choices-3">
+<button class="choice" data-role="cliente">
+<span class="ico">🧩</span><b>Quero imprimir</b>
+<span>Você tem uma peça, uma foto ou só uma ideia, e quer ela pronta na mão.</span>
+<span class="go">Começar como cliente →</span>
+</button>
+<button class="choice" data-role="maker">
+<span class="ico">🖨️</span><b>Tenho impressora</b>
+<span>Sua máquina fica parada parte do dia. Cadastre ela e receba pedidos do bairro.</span>
+<span class="go">Começar como maker →</span>
+</button>
+<button class="choice" data-role="modelador">
+<span class="ico">✏️</span><b>Sou modelador</b>
+<span>Você transforma foto, medida e peça quebrada em arquivo pronto para imprimir.</span>
+<span class="go">Começar como modelador →</span>
+</button>
+</div>
+</section>
+
+<section class="screen" id="tela-auxilio">
+<button class="btn btn-ghost btn-small back" data-go="papel">← Voltar</button>
+<p class="step">Passo 2 de 3 · só para quem vai imprimir</p>
+<h2>Quanto de ajuda você quer?</h2>
+<p class="lede">Sem vergonha e sem sigla. A gente ajusta a conversa ao seu nível, não o contrário.</p>
+<div class="choices choices-3">
+<button class="choice" data-assist="completa">
+<span class="ico">🤝</span><b>Ajuda completa</b>
+<span>Você não sabe material, tamanho nem por onde começar. A gente guia com fotos e perguntas simples.</span>
+<span class="go">Ver o guia visual →</span>
+</button>
+<button class="choice" data-assist="rapida">
+<span class="ico">🧭</span><b>Orientação rápida</b>
+<span>Você sabe o que quer, só quer confirmar material, preço e prazo antes de fechar.</span>
+<span class="go">Criar pedido guiado →</span>
+</button>
+<button class="choice" data-assist="sei">
+<span class="ico">📐</span><b>Já sei o que preciso</b>
+<span>Você tem arquivo STL, 3MF, OBJ ou STEP, ou as medidas exatas da peça.</span>
+<span class="go">Enviar meu arquivo →</span>
+</button>
+</div>
+</section>
+
+<section class="screen" id="tela-guia">
+<button class="btn btn-ghost btn-small back" data-go="auxilio">← Voltar</button>
+<p class="step">Guia visual</p>
+<h2>Escolha pelo uso, não pela sigla</h2>
+<p class="lede">Três jeitos de imprimir, comparados pelo que você vai fazer com a peça.</p>
+<div class="guide-grid">
+<article class="guide-card">
+<img src="assets/fdm.jpg" alt="Impressora FDM imprimindo uma peça colorida camada por camada">
+<div class="body">
+<span class="tag">FDM · filamento</span>
+<h3>Para peças do dia a dia</h3>
+<p><b>Serve para:</b> suporte, tampa, gancho, reparo de eletrodoméstico, brinquedo resistente.</p>
+<p><b>Cuidado com:</b> detalhe muito fino e calor alto, que amolece alguns materiais.</p>
+<p><b>Preço:</b> o mais barato dos três, e o mais fácil de achar no bairro.</p>
+</div>
+</article>
+<article class="guide-card">
+<img src="assets/resina.jpg" alt="Miniaturas detalhadas impressas em resina ao lado da impressora">
+<div class="body">
+<span class="tag">Resina</span>
+<h3>Para detalhe fino</h3>
+<p><b>Serve para:</b> miniatura, molde, peça pequena com encaixe preciso e acabamento liso.</p>
+<p><b>Cuidado com:</b> peça grande e impacto forte; resina comum é mais frágil.</p>
+<p><b>Preço:</b> intermediário, pelo material e pela lavagem e cura da peça.</p>
+</div>
+</article>
+<article class="guide-card">
+<img src="assets/industrial.jpg" alt="Fileira de impressoras 3D industriais em uma fábrica">
+<div class="body">
+<span class="tag">Industrial</span>
+<h3>Para força e tamanho</h3>
+<p><b>Serve para:</b> peça grande, material técnico, lote pequeno para empresa.</p>
+<p><b>Cuidado com:</b> prazo e custo maiores; nem sempre fica perto de você.</p>
+<p><b>Preço:</b> o mais alto, só quando a peça realmente pede.</p>
+</div>
+</article>
+</div>
+<div class="note note-info">Na dúvida entre FDM e resina? Peça que aguenta peso e uso diário costuma ser FDM. Peça pequena que precisa de detalhe e encaixe fino costuma ser resina. No pedido, a gente confirma com você antes de cobrar qualquer coisa.</div>
+<div class="row" style="margin-top:26px">
+<button class="btn btn-main" data-go="rota">Criar meu pedido</button>
+<button class="btn" data-go="biblioteca">Ver padrões prontos de reparo</button>
+</div>
+</section>
+
+<section class="screen" id="tela-rota">
+<button class="btn btn-ghost btn-small back" data-go="guia">← Voltar</button>
+<p class="step">Passo 3 de 3</p>
+<h2>O que você tem em mãos?</h2>
+<p class="lede">Quatro jeitos de começar. Todos chegam na mesma peça pronta.</p>
+<div class="choices choices-2">
+<button class="choice" data-route="arquivo">
+<span class="ico">🗂️</span><b>Arquivo pronto</b>
+<span>Você já tem o molde: STL, 3MF, OBJ ou STEP. A gente confere tamanho, material e preço.</span>
+<span class="go">Enviar arquivo →</span>
+</button>
+<button class="choice" data-route="foto">
+<span class="ico">📷</span><b>Foto da peça</b>
+<span>Você fotografou o que quer. Um modelador transforma a foto em arquivo imprimível.</span>
+<span class="go">Enviar foto →</span>
+</button>
+<button class="choice" data-route="ideia">
+<span class="ico">💡</span><b>Desenho ou ideia</b>
+<span>Está na sua cabeça ou num papel. Descreva do seu jeito que a gente desenha com você.</span>
+<span class="go">Descrever ideia →</span>
+</button>
+<button class="choice" data-route="quebrada">
+<span class="ico">🔧</span><b>Peça quebrada</b>
+<span>Quebrou e não vende reposição? Fotografe a peça e a gente procura o padrão de reparo.</span>
+<span class="go">Reparar peça →</span>
+</button>
+</div>
+</section>
+
+<section class="screen" id="tela-pedido-form">
+<div class="wide-narrow">
+<button class="btn btn-ghost btn-small back" data-go="rota">← Voltar</button>
+<p class="step" id="pedido-rota-label">Novo pedido</p>
+<h2 id="pedido-form-title">Conte da sua peça</h2>
+<p class="lede" id="pedido-rota-hint">Responda do seu jeito. O que você não souber, o maker confirma com você no chat do pedido.</p>
+<form class="card" id="form-pedido" style="margin-top:30px">
+<label class="field" for="ped-titulo">O que você quer imprimir?</label>
+<input type="text" id="ped-titulo" value="Suporte de celular dobrável" required>
+<div class="filebox" id="ped-filebox">
+<b id="ped-file-label">Arquivo da peça</b>
+<p class="hint" id="ped-file-hint">STL, 3MF, OBJ ou STEP. O arquivo fica privado: só o maker que você aceitar consegue baixar.</p>
+<input type="file" id="ped-arquivo" aria-label="Enviar arquivo ou foto da peça">
+<p class="hint" id="ped-arquivo-nome"></p>
+</div>
+<label class="field" for="ped-categoria">Categoria</label>
+<select id="ped-categoria">
+<option>Suporte e organização</option>
+<option>Reparo de eletrodoméstico</option>
+<option>Decoração</option>
+<option>Miniatura e colecionável</option>
+<option>Brinquedo</option>
+<option>Peça de bicicleta</option>
+<option>Peça de freio ou segurança de veículo</option>
+<option>Peça para gás, rede elétrica ou calor alto</option>
+</select>
+<div class="note note-warn" id="ped-recusa" hidden>Essa a gente não imprime, e é por segurança: peça de freio, gás, rede elétrica, calor alto ou alta rotação pode machucar alguém se falhar. Procure a peça original do fabricante. Para todo o resto, estamos aqui.</div>
+<p class="field" style="margin-top:24px">A peça vai passar por isso?</p>
+<div class="grid3">
+<div><label class="field" for="ped-peso">Aguentar peso</label>
+<select id="ped-peso"><option>Não</option><option selected>Um pouco</option><option>Muito peso</option></select></div>
+<div><label class="field" for="ped-calor">Calor</label>
+<select id="ped-calor"><option selected>Não</option><option>Sol e ambiente quente</option><option>Perto de fonte de calor</option></select></div>
+<div><label class="field" for="ped-agua">Água</label>
+<select id="ped-agua"><option selected>Não</option><option>Respingo</option><option>Molhada sempre</option></select></div>
+<div><label class="field" for="ped-movimento">Movimento</label>
+<select id="ped-movimento"><option>Parada</option><option selected>Dobra ou gira às vezes</option><option>Gira rápido</option></select></div>
+<div><label class="field" for="ped-encaixe">Encaixe preciso</label>
+<select id="ped-encaixe"><option>Não precisa</option><option selected>Precisa encaixar bem</option><option>Encaixe exato, com medida</option></select></div>
+<div><label class="field" for="ped-prazo">Prazo</label>
+<select id="ped-prazo"><option>Sem pressa, fila econômica</option><option selected>Até 7 dias</option><option>Urgente, até 48 horas</option></select></div>
+</div>
+<div class="grid2" style="margin-top:6px">
+<div><label class="field" for="ped-teto">Teto de preço (R$)</label>
+<input type="number" id="ped-teto" value="80" min="1" step="1"></div>
+<div><label class="field">Como você recebe?</label>
+<div class="radio-row">
+<label><input type="radio" name="ped-entrega" value="Retirada no bairro" checked> Retirada no bairro</label>
+<label><input type="radio" name="ped-entrega" value="Correio"> Correio</label>
+</div></div>
+</div>
+<label class="field" for="ped-desc">Descreva com suas palavras</label>
+<textarea id="ped-desc">Quero um suporte que dobre para guardar na mochila, segure o celular em pé e deitado, e não escorregue na mesa.</textarea>
+<button class="btn btn-main" type="submit" id="btn-salvar-pedido" style="width:100%;margin-top:24px">Salvar pedido e ver makers</button>
+<p class="hint" style="text-align:center;margin-top:12px">Salvar não cobra nada. Você só paga depois de escolher o maker e aceitar o preço aberto.</p>
+</form>
+</div>
+</section>
+
+<section class="screen" id="tela-pedidos">
+<button class="btn btn-ghost btn-small back" data-go="rota">← Novo pedido</button>
+<p class="step">Seus pedidos</p>
+<h2>Pedido salvo, visível aqui</h2>
+<p class="lede">Edite ou exclua quando quiser. Nada foi cobrado ainda.</p>
+<div class="list" id="lista-pedidos"></div>
+<div class="empty" id="pedidos-vazio" hidden>Você ainda não salvou nenhum pedido nesta demonstração.<br><br><button class="btn btn-main btn-small" data-go="rota">Criar meu primeiro pedido</button></div>
+</section>
+
+<section class="screen" id="tela-makers">
+<button class="btn btn-ghost btn-small back" data-go="pedidos">← Meus pedidos</button>
+<p class="step">Comparar makers</p>
+<h2>Três opções, preço aberto</h2>
+<p class="lede" id="makers-pedido-label">Para o seu pedido, makers fictícios perto de você. Cada real do preço está explicado.</p>
+<div class="maker-grid" id="lista-makers"></div>
+<div class="note note-info">O pagamento fica retido com um provedor autorizado e só é liberado depois que você aprovar a evidência e confirmar o recebimento. O Printai não guarda seu cartão nem segura Pix em conta própria. Se alguém pedir Pix por fora, denuncie: é golpe conhecido.</div>
+</section>
+
+<section class="screen" id="tela-conversa">
+<div class="wide-narrow">
+<button class="btn btn-ghost btn-small back" data-go="makers">← Comparar makers</button>
+<p class="step">Pedido em andamento</p>
+<h2 id="conversa-titulo">Suporte de celular dobrável</h2>
+<p class="lede" id="conversa-maker">Maker fictício escolhido por você.</p>
+<div class="timeline" aria-label="Status do pedido">
+<div class="tl done">Aceito</div>
+<div class="tl done">Pagamento retido</div>
+<div class="tl done">Imprimindo</div>
+<div class="tl" id="tl-evidencia">Evidência</div>
+<div class="tl" id="tl-entrega">Entrega</div>
+</div>
+<div class="tabs" role="tablist" aria-label="Conversa, evidência e pagamento">
+<button class="on" data-ctab="chat">Conversa</button>
+<button data-ctab="evidencia">Evidência</button>
+<button data-ctab="pagamento">Pagamento</button>
+</div>
+
+<div id="ctab-chat" class="card">
+<div class="chat" id="chat-lista"></div>
+<form class="chat-send" id="form-chat">
+<input type="text" id="chat-texto" placeholder="Escreva para o maker…" aria-label="Mensagem para o maker">
+<button class="btn btn-main btn-small" type="submit">Enviar</button>
+</form>
+<p class="hint">Chat fechado por pedido: o histórico é a prova do combinado. Bloquear, denunciar e pedir mediação ficam a um toque, sem sair da conversa.</p>
+<div class="row" style="margin-top:14px">
+<button class="btn btn-small" data-demo="Denúncia registrada na demonstração. Na versão real, a moderação só lê a conversa em denúncia ou disputa.">Denunciar</button>
+<button class="btn btn-small" data-demo="Mediação pedida na demonstração. O pagamento continua retido até resolver.">Pedir mediação</button>
+<button class="btn btn-small btn-danger" data-demo="Maker bloqueado na demonstração. Você pode escolher outro maker sem perder o pedido.">Bloquear</button>
+</div>
+</div>
+
+<div id="ctab-evidencia" class="card evidence" hidden>
+<span class="tag">Cartão de evidência</span>
+<img src="assets/evidencia.jpg" alt="Peça impressa sendo medida com paquímetro antes da entrega">
+<div class="kv">
+<div><b>Medida crítica</b>Encaixe de 42,0 mm conferido no paquímetro</div>
+<div><b>Material real</b>PETG roxo, lote conferido na foto</div>
+<div><b>Teste de encaixe</b>Vídeo curto dobrando e abrindo a peça</div>
+<div><b>Embalagem</b>Foto da peça embalada, pronta para retirada</div>
+</div>
+<div class="row" style="margin-top:22px">
+<button class="btn btn-main" id="btn-aprovar">Aprovar evidência</button>
+<button class="btn" data-demo="Ajuste pedido na demonstração. O maker refaz ou corrige antes de entregar, sem custo novo combinado por fora.">Pedir ajuste</button>
+<button class="btn btn-danger" data-demo="Disputa aberta na demonstração. O pagamento segue retido e a mediação entra com o histórico do chat e da evidência.">Abrir disputa</button>
+</div>
+<p class="hint" id="evidencia-status">Você aprova a evidência antes de qualquer liberação de dinheiro.</p>
+</div>
+
+<div id="ctab-pagamento" class="card" hidden>
+<span class="tag">Pagamento retido</span>
+<h3 style="font-size:1.4rem" id="pagamento-total">R$ 56,00 retidos com o provedor</h3>
+<p class="lede" style="font-size:1rem">O maker só recebe depois de duas confirmações suas: evidência aprovada e peça recebida. Sem evidência, sem liberação.</p>
+<div class="kv">
+<div><b>Evidência</b><span id="pag-evidencia">Aguardando sua aprovação</span></div>
+<div><b>Recebimento</b><span id="pag-recebimento">Aguardando você confirmar</span></div>
+</div>
+<button class="btn btn-main" id="btn-liberar" style="width:100%;margin-top:22px" disabled>Confirmar recebimento e liberar pagamento</button>
+<p class="hint" id="pagamento-status">Aprove a evidência na aba ao lado para liberar esta confirmação.</p>
+<div id="avaliacao" hidden>
+<p class="field" style="margin-top:26px">Avalie por categoria, não só com estrelas</p>
+<div id="avaliacao-lista"></div>
+<button class="btn btn-main btn-small" id="btn-avaliar" style="margin-top:16px">Enviar avaliação</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="tela-maker-form">
+<div class="wide-narrow">
+<button class="btn btn-ghost btn-small back" data-go="papel">← Voltar</button>
+<p class="step">Maker · cadastro da impressora</p>
+<h2 id="maker-form-title">Sua impressora, do seu jeito</h2>
+<p class="lede">Cliente escolhe por capacidade real, não por promessa. Limitação honesta aqui vira selo de confiança depois.</p>
+<form class="card" id="form-maker" style="margin-top:30px">
+<div class="grid2">
+<div><label class="field" for="mk-modelo">Marca e modelo exato</label>
+<input type="text" id="mk-modelo" value="Impressora FDM de exemplo" required></div>
+<div><label class="field" for="mk-tipo">Tipo</label>
+<select id="mk-tipo"><option>FDM · filamento</option><option>Resina</option><option>Industrial</option></select></div>
+</div>
+<label class="field">Tamanho máximo da peça (cm)</label>
+<div class="grid3">
+<input type="number" id="mk-largura" value="22" min="1" aria-label="Largura máxima em centímetros">
+<input type="number" id="mk-profundidade" value="22" min="1" aria-label="Profundidade máxima em centímetros">
+<input type="number" id="mk-altura" value="25" min="1" aria-label="Altura máxima em centímetros">
+</div>
+<p class="hint">Largura × profundidade × altura. Pedido maior que isso nem chega para você.</p>
+<div class="grid2">
+<div><label class="field" for="mk-materiais">Materiais que você realmente tem</label>
+<input type="text" id="mk-materiais" value="PLA, PETG"></div>
+<div><label class="field" for="mk-cores">Cores e sobras</label>
+<input type="text" id="mk-cores" value="Roxo, preto, branco · sobra de PETG roxo 180 g"></div>
+</div>
+<div class="grid2">
+<div><label class="field" for="mk-categorias">Categorias que você aceita</label>
+<select id="mk-categorias"><option>Reparo e suporte</option><option>Decoração e miniatura</option><option>Encaixe preciso</option><option>Um pouco de tudo</option></select></div>
+<div><label class="field" for="mk-modela">Você também modela?</label>
+<select id="mk-modela"><option>Só imprimo arquivo pronto</option><option>Modelo por foto também</option></select></div>
+</div>
+<div class="grid2">
+<div><label class="field" for="mk-calibracao">Última calibração</label>
+<input type="date" id="mk-calibracao" value="2026-12-15"></div>
+<div><label class="field" for="mk-bairro">Bairro (sem endereço completo)</label>
+<input type="text" id="mk-bairro" value="Bairro de Exemplo"></div>
+</div>
+<div class="grid2">
+<div><label class="field" for="mk-preco">Preço base por hora de máquina (R$)</label>
+<input type="number" id="mk-preco" value="12" min="1" step="0.5"></div>
+<div><label class="field" for="mk-agenda">Agenda</label>
+<select id="mk-agenda"><option>Seg a sex, retirada no bairro</option><option>Todos os dias, retirada e correio</option><option>Fim de semana, fila econômica</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="mk-retido" checked><span>Aceito pagamento retido: recebo depois que o cliente aprovar a evidência e confirmar o recebimento. Sei que peça perigosa é recusada pela plataforma.</span></label>
+<button class="btn btn-main" type="submit" id="btn-salvar-maker" style="width:100%;margin-top:24px">Salvar impressora</button>
+</form>
+</div>
+</section>
+
+<section class="screen" id="tela-maker-painel">
+<button class="btn btn-ghost btn-small back" data-go="papel">← Trocar de papel</button>
+<p class="step">Maker · seu painel</p>
+<h2>Suas impressoras e pedidos</h2>
+<p class="lede">Edite ou exclua sua máquina quando quiser. Pedido novo só aparece se couber nela e na sua agenda.</p>
+<div class="list" id="lista-impressoras"></div>
+<div class="empty" id="impressoras-vazio" hidden>Nenhuma impressora cadastrada nesta demonstração.<br><br><button class="btn btn-main btn-small" data-go="maker-form">Cadastrar impressora</button></div>
+<h2 style="font-size:1.6rem;margin-top:44px">Pedidos esperando você</h2>
+<div class="list" id="lista-pedidos-maker"></div>
+</section>
+
+<section class="screen" id="tela-modelador">
+<button class="btn btn-ghost btn-small back" data-go="papel">← Voltar</button>
+<p class="step">Modelador</p>
+<h2>Foto e ideia viram arquivo</h2>
+<p class="lede">Você entra quando o cliente não tem molde. Modelagem tem preço separado, e o arquivo só entra na biblioteca de padrões com permissão do cliente.</p>
+<div class="wide-narrow" style="margin-top:30px">
+<form class="card" id="form-modelador">
+<div class="grid2">
+<div><label class="field" for="md-especialidade">Você modela a partir de</label>
+<select id="md-especialidade"><option>Foto da peça</option><option>Medidas passadas pelo cliente</option><option>Peça quebrada na mão</option><option>Arquivo técnico para corrigir</option></select></div>
+<div><label class="field" for="md-programas">Programas que você usa</label>
+<input type="text" id="md-programas" value="Fusion, Blender"></div>
+</div>
+<div class="grid2">
+<div><label class="field" for="md-formatos">Formatos que você entrega</label>
+<input type="text" id="md-formatos" value="STL, 3MF, STEP"></div>
+<div><label class="field" for="md-preco">Modelagem a partir de (R$)</label>
+<input type="number" id="md-preco" value="45" min="1"></div>
+</div>
+<label class="field" for="md-licenca">Licença do arquivo</label>
+<select id="md-licenca"><option>Privado por padrão; biblioteca só com permissão do cliente</option><option>Biblioteca com crédito ao modelador, com permissão</option></select>
+<button class="btn btn-main" type="submit" id="btn-salvar-modelador" style="width:100%;margin-top:22px">Salvar meu perfil de modelador</button>
+</form>
+<div class="list" id="perfil-modelador"></div>
+<h2 style="font-size:1.6rem;margin-top:44px">Pedidos sem arquivo esperando modelagem</h2>
+<div class="list" id="lista-pedidos-modelador"></div>
+</div>
+</section>
+
+<section class="screen" id="tela-biblioteca">
+<button class="btn btn-ghost btn-small back" data-go="inicio">← Início</button>
+<p class="step">Biblioteca de padrões de reparo</p>
+<h2>Alguém já consertou isso antes</h2>
+<p class="lede">Padrões fictícios de demonstração, com medidas, material e relatos de sucesso e falha. Reuso com licença clara e crédito a quem modelou.</p>
+<div class="searchbar">
+<input type="text" id="busca-padrao" placeholder="Busque por aparelho, marca, modelo ou peça…" aria-label="Buscar padrão de reparo">
+</div>
+<div class="pattern-grid" id="lista-padroes"></div>
+<div class="empty" id="padroes-vazio" hidden>Nenhum padrão fictício com esse nome. Na versão real, seu pedido vira padrão novo depois de dar certo, com sua permissão.</div>
+<div class="row" style="margin-top:26px"><button class="btn btn-main" data-go="rota">Criar pedido a partir de um padrão</button></div>
+</section>
+
+<section class="screen" id="tela-seguranca">
+<button class="btn btn-ghost btn-small back" data-go="inicio">← Início</button>
+<p class="step">Segurança e administração</p>
+<h2>Servidor é porteiro, cofre e testemunha</h2>
+<p class="lede">Segurança pensada no desenho, não colada depois. Esta tela mostra como a versão real seria montada; aqui, tudo é demonstração com dados fictícios.</p>
+<div class="flow">
+<div><b>1 · App</b><span>Celular e navegador, tela limpa, uma decisão por vez.</span></div>
+<div><b>2 · API porteira</b><span>Confere permissão, preço, chat e status a cada pedido.</span></div>
+<div><b>3 · Banco e arquivos</b><span>Dados separados das fotos e dos arquivos 3D privados.</span></div>
+<div><b>4 · Pagamento</b><span>Provedor autorizado com retenção e split. Cartão nunca passa pelo Printai.</span></div>
+</div>
+<div class="sec-grid">
+<div class="sec-card">
+<h3>Conta e acesso</h3>
+<ul>
+<li><b>Senha com Argon2id</b> e passkey opcional.</li>
+<li><b>Acesso por papel e por pedido:</b> maker só vê o pedido que aceitou.</li>
+<li><b>Arquivo 3D privado</b> por padrão, link temporário, download só do maker aceito.</li>
+<li><b>Cidade e bairro</b> públicos; endereço completo, nunca.</li>
+<li><b>Documento</b> só para quem vai receber pagamento.</li>
+</ul>
+</div>
+<div class="sec-card">
+<h3>Arquivo, chat e dinheiro</h3>
+<ul>
+<li><b>Verificação de arquivo</b> com limite de tamanho, tipo permitido e prévia isolada.</li>
+<li><b>Chat ligado ao pedido</b>; moderação só em denúncia ou disputa.</li>
+<li><b>Alerta contra Pix por fora</b> antes do aceite.</li>
+<li><b>HTTPS e criptografia em repouso</b>, backup com teste de restauração.</li>
+<li><b>LGPD:</b> coleta mínima, exportação e exclusão dos seus dados.</li>
+</ul>
+</div>
+<div class="sec-card">
+<h3>Recusa honesta</h3>
+<ul>
+<li>Peça de <b>freio e segurança</b> de veículo.</li>
+<li>Peça para <b>gás e rede elétrica</b>.</li>
+<li>Peça de <b>calor alto e alta rotação</b>.</li>
+<li>Recusar protege você, o maker e quem usa a peça.</li>
+</ul>
+</div>
+<div class="sec-card">
+<h3>Auditoria recente · demonstração</h3>
+<div class="audit">
+<div><b>Download de arquivo liberado</b><span>pedido fictício 1042 · só maker aceito</span></div>
+<div><b>Status mudou para imprimindo</b><span>pedido fictício 1042 · registrado</span></div>
+<div><b>Evidência enviada</b><span>foto com paquímetro · aguardando cliente</span></div>
+<div><b>Pagamento liberado</b><span>só após evidência e recebimento</span></div>
+<div><b>Denúncia recebida</b><span>Pix por fora · conta em análise</span></div>
+</div>
+</div>
+</div>
+<div class="note note-info">Tabelas do desenho real: usuários, credenciais, perfis de maker e modelador, pedidos, arquivos, propostas, chats, mensagens, evidências, avaliações, disputas, pagamentos, repasses, padrões de reparo, sobras de filamento, auditoria, bloqueios e consentimentos. Cada arquivo tem dono, pedido, permissão, versão, verificação e registro de quem baixou.</div>
+<div class="row" style="margin-top:26px">
+<button class="btn btn-main" data-go="conta">Testar o fluxo completo</button>
+<button class="btn" data-go="biblioteca">Ver a biblioteca de padrões</button>
+</div>
+</section>
+
+</main>
+<footer>
+<img src="assets/logo-printai.webp" alt="">
+<p><b>Printai</b> · protótipo de vitrine com dados fictícios. Nenhum pedido, pagamento ou cadastro real acontece nesta página.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var state={role:"",assist:"",route:"arquivo",orders:[],printers:[],modeler:null,editingOrder:-1,editingPrinter:-1,maker:null,evidenceOk:false,ratings:{}};
+var makers=[
+{name:"Marina · Oficina Roxa",img:"assets/fdm.jpg",alt:"Impressora FDM imprimindo peça colorida",place:"Bairro de Exemplo · 1,2 km · retirada",seals:["Reparo","Encaixe preciso","Prazo"],note:"FDM em PETG roxo, evidência com paquímetro em todo pedido.",days:"Pronto em 3 dias",parts:[["Material",18],["Máquina",24],["Modelagem",0],["Acabamento",8],["Entrega",0],["Taxa Printai",6]]},
+{name:"Léo · Detalhe Fino",img:"assets/resina.jpg",alt:"Miniaturas detalhadas impressas em resina",place:"Bairro Vizinho · 3,8 km · correio",seals:["Miniatura","Modelagem por foto","Embalagem"],note:"Resina para detalhe fino, lavagem e cura incluídas.",days:"Pronto em 5 dias",parts:[["Material",32],["Máquina",38],["Modelagem",0],["Acabamento",15],["Entrega",12],["Taxa Printai",9]]},
+{name:"Pri · Fila Econômica",img:"assets/evidencia.jpg",alt:"Peça impressa sendo medida com paquímetro",place:"Bairro de Exemplo · 900 m · retirada",seals:["Sobra de filamento","Comunicação","Preço"],note:"Usa sobra de filamento conferida; espera maior, preço menor.",days:"Pronto em 9 dias",parts:[["Material",12],["Máquina",16],["Modelagem",0],["Acabamento",5],["Entrega",0],["Taxa Printai",4]]}
+];
+var patterns=[
+{name:"Botão de fogão reforçado",device:"Fogão de exemplo · modelo A",material:"PETG com reforço interno",report:"14 relatos de sucesso · 1 falha por calor",license:"Reuso com crédito ao modelador",detail:"Medida do eixo 6 mm, parede de 2,4 mm. Não usar em forno nem perto de chama direta."},
+{name:"Pé de ventilador de mesa",device:"Ventilador de exemplo · 40 cm",material:"PLA rígido, base larga",report:"9 relatos de sucesso · 0 falhas",license:"Reuso livre com crédito",detail:"Base de 120 mm, parafuso reaproveitado do original. Testado com o ventilador ligado no máximo."},
+{name:"Engrenagem de brinquedo",device:"Carrinho de exemplo · eixo traseiro",material:"Resina resistente",report:"21 relatos de sucesso · 2 falhas por queda",license:"Reuso com crédito ao modelador",detail:"18 dentes, módulo 1,0. Não serve para motor nem peça que gira rápido com força."},
+{name:"Tampa de caixa organizadora",device:"Caixa de exemplo · 30 × 20 cm",material:"PLA ou PETG",report:"17 relatos de sucesso · 0 falhas",license:"Reuso livre com crédito",detail:"Trava lateral reforçada e respiro para não prender umidade."},
+{name:"Suporte de controle remoto",device:"Parede ou lateral do sofá",material:"PETG",report:"11 relatos de sucesso · 1 falha de fita",license:"Reuso com crédito ao modelador",detail:"Fixação com parafuso ou fita forte. A falha relatada foi da fita, não da peça."},
+{name:"Presilha de mochila",device:"Alça de 38 mm",material:"PETG flexível na trava",report:"8 relatos de sucesso · 0 falhas",license:"Privado virando padrão com permissão",detail:"Trava testada com 12 kg pendurados. Não usar em cinto de segurança nem escalada."}
+];
+var makerJobs=[
+{title:"Tampa de caixa organizadora",meta:"Cliente fictício · retirada no bairro · teto de R$ 60",status:"Aguardando aceite"},
+{title:"Suporte de controle remoto",meta:"Cliente fictício · fila econômica · teto de R$ 45",status:"Aguardando aceite"}
+];
+var modelerJobs=[
+{title:"Foto de presilha quebrada",meta:"Cliente fictício · foto com régua ao lado · modelagem até R$ 50",status:"Aguardando modelador"},
+{title:"Ideia de organizador de cabos",meta:"Cliente fictício · desenho no papel fotografado · modelagem até R$ 70",status:"Aguardando modelador"}
+];
+function el(id){return document.getElementById(id)}
+function money(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function toast(msg){var t=el("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._timer);t._timer=setTimeout(function(){t.classList.remove("on")},3400)}
+function go(name){
+var screens=document.querySelectorAll(".screen");
+for(var i=0;i<screens.length;i++){screens[i].classList.remove("on")}
+var target=el("tela-"+name);
+if(target){target.classList.add("on")}
+window.scrollTo(0,0);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+document.addEventListener("click",function(ev){
+var demo=ev.target.closest("[data-demo]");
+if(demo){toast(demo.getAttribute("data-demo"));return}
+var goBtn=ev.target.closest("[data-go]");
+if(goBtn){go(goBtn.getAttribute("data-go"));return}
+var roleBtn=ev.target.closest("[data-role]");
+if(roleBtn){
+state.role=roleBtn.getAttribute("data-role");
+if(state.role==="cliente"){go("auxilio")}
+else if(state.role==="maker"){go("maker-form")}
+else{go("modelador")}
+return}
+var assistBtn=ev.target.closest("[data-assist]");
+if(assistBtn){
+state.assist=assistBtn.getAttribute("data-assist");
+if(state.assist==="completa"){go("guia")}
+else if(state.assist==="sei"){setRoute("arquivo");go("pedido-form")}
+else{go("rota")}
+return}
+var routeBtn=ev.target.closest("[data-route]");
+if(routeBtn){setRoute(routeBtn.getAttribute("data-route"));go("pedido-form");return}
+var authBtn=ev.target.closest("[data-auth]");
+if(authBtn){setAuth(authBtn.getAttribute("data-auth"));return}
+var ctab=ev.target.closest("[data-ctab]");
+if(ctab){setChatTab(ctab.getAttribute("data-ctab"));return}
+});
+function setAuth(mode){
+el("tab-criar").classList.toggle("on",mode==="criar");
+el("tab-entrar").classList.toggle("on",mode==="entrar");
+el("campo-nome").hidden=mode==="entrar";
+el("btn-conta").textContent=mode==="criar"?"Criar conta e continuar":"Entrar e continuar";
+}
+el("form-conta").addEventListener("submit",function(ev){
+ev.preventDefault();
+toast("Conta de demonstração pronta. Agora escolha seu papel.");
+go("papel");
+});
+var routeInfo={
+arquivo:{label:"Novo pedido · arquivo pronto",file:"Arquivo da peça",hint:"STL, 3MF, OBJ ou STEP. O arquivo fica privado: só o maker que você aceitar consegue baixar.",accept:".stl,.3mf,.obj,.step,.stp"},
+foto:{label:"Novo pedido · foto da peça",file:"Foto da peça",hint:"Fotografe de frente e de lado, com uma régua ou moeda ao lado para dar noção de tamanho.",accept:".jpg,.jpeg,.png,.webp,.heic"},
+ideia:{label:"Novo pedido · desenho ou ideia",file:"Desenho, se você tiver",hint:"Foto do desenho no papel ajuda, mas não é obrigatória. Descreva com suas palavras abaixo.",accept:".jpg,.jpeg,.png,.webp,.heic"},
+quebrada:{label:"Novo pedido · peça quebrada",file:"Foto da peça quebrada",hint:"Fotografe a peça inteira e o ponto da quebra. A gente procura o padrão de reparo antes de modelar do zero.",accept:".jpg,.jpeg,.png,.webp,.heic"}
+};
+function setRoute(route){
+state.route=route;
+var info=routeInfo[route];
+el("pedido-rota-label").textContent=info.label;
+el("ped-file-label").textContent=info.file;
+el("ped-file-hint").textContent=info.hint;
+el("ped-arquivo").setAttribute("accept",info.accept);
+el("ped-arquivo-nome").textContent="";
+}
+el("ped-arquivo").addEventListener("change",function(){
+if(this.files.length>0){el("ped-arquivo-nome").textContent="Selecionado nesta demonstração: "+this.files[0].name+" · nada é enviado."}
+});
+function checkSafety(){
+var cat=el("ped-categoria").value;
+var risky=cat.indexOf("freio")>-1||cat.indexOf("gás")>-1;
+el("ped-recusa").hidden=!risky;
+el("btn-salvar-pedido").disabled=risky;
+return risky;
+}
+el("ped-categoria").addEventListener("change",checkSafety);
+function renderOrders(){
+var list=el("lista-pedidos");
+list.innerHTML="";
+el("pedidos-vazio").hidden=state.orders.length>0;
+state.orders.forEach(function(order,i){
+var card=document.createElement("article");
+card.className="record";
+card.innerHTML="<span class='status'>"+esc(order.status)+"</span><h3 style='margin-top:12px'>"+esc(order.title)+"</h3>"+
+"<p class='meta'>"+esc(order.category)+" · teto de "+money(order.budget)+" · "+esc(order.deadline)+" · "+esc(order.delivery)+"</p>"+
+"<p class='meta' style='margin-top:8px'>"+esc(order.desc)+"</p>"+
+"<p class='meta' style='margin-top:8px'>Uso: peso "+esc(order.weight).toLowerCase()+" · calor "+esc(order.heat).toLowerCase()+" · água "+esc(order.water).toLowerCase()+" · encaixe "+esc(order.fit).toLowerCase()+"</p>"+
+"<div class='actions'><button class='btn btn-main btn-small' data-compare='"+i+"'>Comparar makers</button>"+
+"<button class='btn btn-small' data-edit-order='"+i+"'>Editar</button>"+
+"<button class='btn btn-small btn-danger' data-delete-order='"+i+"'>Excluir</button></div>";
+list.appendChild(card);
+});
+}
+el("form-pedido").addEventListener("submit",function(ev){
+ev.preventDefault();
+if(checkSafety()){toast("Peça perigosa recusada por segurança.");return}
+var delivery=document.querySelector("input[name=ped-entrega]:checked").value;
+var order={
+title:el("ped-titulo").value.trim()||"Peça sem nome",
+category:el("ped-categoria").value,
+budget:Number(el("ped-teto").value)||0,
+deadline:el("ped-prazo").value,
+delivery:delivery,
+desc:el("ped-desc").value.trim(),
+weight:el("ped-peso").value,heat:el("ped-calor").value,water:el("ped-agua").value,fit:el("ped-encaixe").value,
+status:"Salvo · aguardando você escolher o maker"
+};
+if(state.editingOrder>-1){state.orders[state.editingOrder]=order;state.editingOrder=-1;el("pedido-form-title").textContent="Conte da sua peça";toast("Pedido atualizado e visível na sua lista.")}
+else{state.orders.push(order);toast("Pedido salvo. Ele está visível aqui, sem cobrança.")}
+renderOrders();
+go("pedidos");
+});
+document.addEventListener("click",function(ev){
+var cmp=ev.target.closest("[data-compare]");
+if(cmp){
+var order=state.orders[Number(cmp.getAttribute("data-compare"))];
+el("makers-pedido-label").textContent="Para “"+order.title+"”, com teto de "+money(order.budget)+": makers fictícios perto de você, cada real explicado.";
+el("conversa-titulo").textContent=order.title;
+go("makers");return}
+var ed=ev.target.closest("[data-edit-order]");
+if(ed){
+var i=Number(ed.getAttribute("data-edit-order"));var o=state.orders[i];
+state.editingOrder=i;
+el("ped-titulo").value=o.title;el("ped-categoria").value=o.category;el("ped-teto").value=o.budget;
+el("ped-prazo").value=o.deadline;el("ped-desc").value=o.desc;el("ped-peso").value=o.weight;
+el("ped-calor").value=o.heat;el("ped-agua").value=o.water;el("ped-encaixe").value=o.fit;
+el("pedido-form-title").textContent="Editar pedido";
+checkSafety();go("pedido-form");return}
+var del=ev.target.closest("[data-delete-order]");
+if(del){
+state.orders.splice(Number(del.getAttribute("data-delete-order")),1);
+renderOrders();toast("Pedido excluído da demonstração.");return}
+var pick=ev.target.closest("[data-pick-maker]");
+if(pick){pickMaker(Number(pick.getAttribute("data-pick-maker")));return}
+var edp=ev.target.closest("[data-edit-printer]");
+if(edp){editPrinter(Number(edp.getAttribute("data-edit-printer")));return}
+var delp=ev.target.closest("[data-delete-printer]");
+if(delp){state.printers.splice(Number(delp.getAttribute("data-delete-printer")),1);renderPrinters();toast("Impressora excluída da demonstração.");return}
+var job=ev.target.closest("[data-job]");
+if(job){
+var kind=job.getAttribute("data-job");var idx=Number(job.getAttribute("data-index"));var action=job.getAttribute("data-action");
+var arr=kind==="maker"?makerJobs:modelerJobs;
+arr[idx].status=action==="aceitar"?"Aceito por você nesta demonstração":"Recusado por você nesta demonstração";
+renderJobs();toast(arr[idx].status+".");return}
+var star=ev.target.closest("[data-star]");
+if(star){
+var cat=star.getAttribute("data-cat");var val=Number(star.getAttribute("data-star"));
+state.ratings[cat]=val;renderRatings();return}
+var pat=ev.target.closest(".pattern");
+if(pat){pat.classList.toggle("open")}
+});
+function makerTotal(m){return m.parts.reduce(function(sum,p){return sum+p[1]},0)}
+function renderMakers(){
+var list=el("lista-makers");
+list.innerHTML="";
+makers.forEach(function(m,i){
+var rows=m.parts.map(function(p){return "<div><span>"+p[0]+"</span><b>"+money(p[1])+"</b></div>"}).join("");
+var seals=m.seals.map(function(s){return "<span class='seal'>"+s+"</span>"}).join("");
+var card=document.createElement("article");
+card.className="maker";
+card.innerHTML="<img src='"+m.img+"' alt='"+m.alt+"'><div class='body'><h3>"+m.name+"</h3>"+
+"<p class='meta' style='color:var(--muted);font-size:.92rem;margin-top:4px'>"+m.place+"</p>"+
+"<div class='seals'>"+seals+"</div><p style='color:var(--muted);font-size:.94rem'>"+m.note+"</p>"+
+"<p style='font-weight:800;margin-top:10px'>"+m.days+"</p>"+
+"<div class='price'>"+rows+"<div class='total'><span>Total aberto</span><b>"+money(makerTotal(m))+"</b></div></div>"+
+"<button class='btn btn-main' data-pick-maker='"+i+"' style='width:100%;margin-top:18px'>Escolher "+m.name.split(" ·")[0]+"</button></div>";
+list.appendChild(card);
+});
+}
+function pickMaker(i){
+state.maker=makers[i];state.evidenceOk=false;
+el("conversa-maker").textContent=state.maker.name+" · "+state.maker.place+" · "+state.maker.days.toLowerCase()+".";
+el("pagamento-total").textContent=money(makerTotal(state.maker))+" retidos com o provedor";
+el("pag-evidencia").textContent="Aguardando sua aprovação";
+el("pag-recebimento").textContent="Aguardando você confirmar";
+el("btn-liberar").disabled=true;
+el("pagamento-status").textContent="Aprove a evidência na aba ao lado para liberar esta confirmação.";
+el("evidencia-status").textContent="Você aprova a evidência antes de qualquer liberação de dinheiro.";
+el("tl-evidencia").classList.remove("done");el("tl-entrega").classList.remove("done");
+el("avaliacao").hidden=true;
+seedChat();
+go("conversa");
+toast(state.maker.name.split(" ·")[0]+" aceitou na demonstração. Pagamento retido, chat aberto.");
+}
+function setChatTab(name){
+var tabs=document.querySelectorAll("[data-ctab]");
+for(var i=0;i<tabs.length;i++){tabs[i].classList.toggle("on",tabs[i].getAttribute("data-ctab")===name)}
+el("ctab-chat").hidden=name!=="chat";
+el("ctab-evidencia").hidden=name!=="evidencia";
+el("ctab-pagamento").hidden=name!=="pagamento";
+}
+function addMsg(who,text,me){
+var box=el("chat-lista");
+var div=document.createElement("div");
+div.className="msg "+(me?"me":"them");
+div.innerHTML="<small>"+esc(who)+"</small>"+esc(text);
+box.appendChild(div);
+}
+function seedChat(){
+el("chat-lista").innerHTML="";
+var name=state.maker?state.maker.name.split(" ·")[0]:"Maker";
+addMsg(name,"Oi! Aceitei seu pedido. Vou imprimir, fotografar com o paquímetro e te mostrar antes da entrega.",false);
+addMsg("Você","Perfeito. Se o encaixe ficar folgado, você me avisa por aqui?",true);
+addMsg(name,"Aviso sim, com foto e medida. Nada de Pix por fora: tudo fica registrado aqui.",false);
+}
+el("form-chat").addEventListener("submit",function(ev){
+ev.preventDefault();
+var input=el("chat-texto");var text=input.value.trim();
+if(!text){return}
+addMsg("Você",text,true);input.value="";
+var name=state.maker?state.maker.name.split(" ·")[0]:"Maker";
+setTimeout(function(){addMsg(name,"Recebido e registrado no pedido. Te mando a evidência com paquímetro antes de entregar.",false)},700);
+});
+el("btn-aprovar").addEventListener("click",function(){
+state.evidenceOk=true;
+el("tl-evidencia").classList.add("done");
+el("pag-evidencia").textContent="Aprovada por você";
+el("btn-liberar").disabled=false;
+el("evidencia-status").textContent="Evidência aprovada. Agora confirme o recebimento na aba Pagamento.";
+el("pagamento-status").textContent="Evidência aprovada. Falta só você receber a peça e confirmar.";
+toast("Evidência aprovada. Falta confirmar o recebimento.");
+setChatTab("pagamento");
+});
+el("btn-liberar").addEventListener("click",function(){
+if(!state.evidenceOk){return}
+el("tl-entrega").classList.add("done");
+el("pag-recebimento").textContent="Confirmado por você";
+el("pagamento-status").textContent="Pagamento liberado para o maker na demonstração. Obrigado por usar o Printai.";
+el("btn-liberar").disabled=true;
+el("avaliacao").hidden=false;
+renderRatings();
+toast("Recebimento confirmado e pagamento liberado na demonstração.");
+});
+var ratingCats=["Qualidade da peça","Prazo","Comunicação","Embalagem"];
+function renderRatings(){
+var box=el("avaliacao-lista");box.innerHTML="";
+ratingCats.forEach(function(cat){
+var current=state.ratings[cat]||0;
+var stars="";
+for(var n=1;n<=5;n++){stars+="<button type='button' data-cat='"+cat+"' data-star='"+n+"' class='"+(n<=current?"on":"")+"' aria-label='"+cat+": "+n+" de 5'>★</button>"}
+var div=document.createElement("div");
+div.innerHTML="<p style='font-weight:700;margin-top:14px'>"+cat+"</p><div class='stars'>"+stars+"</div>";
+box.appendChild(div);
+});
+}
+el("btn-avaliar").addEventListener("click",function(){
+toast("Avaliação por categoria enviada na demonstração. Ela vira selo do maker, não só estrela solta.");
+});
+function renderPrinters(){
+var list=el("lista-impressoras");list.innerHTML="";
+el("impressoras-vazio").hidden=state.printers.length>0;
+state.printers.forEach(function(p,i){
+var card=document.createElement("article");card.className="record";
+card.innerHTML="<span class='status'>Impressora cadastrada</span><h3 style='margin-top:12px'>"+esc(p.model)+"</h3>"+
+"<p class='meta'>"+esc(p.type)+" · peça até "+p.w+" × "+p.d+" × "+p.h+" cm · "+esc(p.neighborhood)+"</p>"+
+"<p class='meta' style='margin-top:8px'>Materiais: "+esc(p.materials)+" · Cores e sobras: "+esc(p.colors)+"</p>"+
+"<p class='meta' style='margin-top:8px'>"+esc(p.categories)+" · "+esc(p.modeling)+" · "+money(p.price)+" por hora de máquina · "+esc(p.schedule)+"</p>"+
+"<div class='actions'><button class='btn btn-small' data-edit-printer='"+i+"'>Editar</button>"+
+"<button class='btn btn-small btn-danger' data-delete-printer='"+i+"'>Excluir</button></div>";
+list.appendChild(card);
+});
+}
+function editPrinter(i){
+var p=state.printers[i];state.editingPrinter=i;
+el("mk-modelo").value=p.model;el("mk-tipo").value=p.type;el("mk-largura").value=p.w;
+el("mk-profundidade").value=p.d;el("mk-altura").value=p.h;el("mk-materiais").value=p.materials;
+el("mk-cores").value=p.colors;el("mk-categorias").value=p.categories;el("mk-modela").value=p.modeling;
+el("mk-bairro").value=p.neighborhood;el("mk-preco").value=p.price;el("mk-agenda").value=p.schedule;
+el("maker-form-title").textContent="Editar impressora";
+go("maker-form");
+}
+el("form-maker").addEventListener("submit",function(ev){
+ev.preventDefault();
+if(!el("mk-retido").checked){toast("Para receber pedidos, aceite o pagamento retido. É ele que protege você e o cliente.");return}
+var p={
+model:el("mk-modelo").value.trim()||"Impressora sem nome",type:el("mk-tipo").value,
+w:el("mk-largura").value,d:el("mk-profundidade").value,h:el("mk-altura").value,
+materials:el("mk-materiais").value,colors:el("mk-cores").value,categories:el("mk-categorias").value,
+modeling:el("mk-modela").value,neighborhood:el("mk-bairro").value,
+price:Number(el("mk-preco").value)||0,schedule:el("mk-agenda").value
+};
+if(state.editingPrinter>-1){state.printers[state.editingPrinter]=p;state.editingPrinter=-1;el("maker-form-title").textContent="Sua impressora, do seu jeito";toast("Impressora atualizada e visível no seu painel.")}
+else{state.printers.push(p);toast("Impressora salva e visível no seu painel.")}
+renderPrinters();renderJobs();go("maker-painel");
+});
+function jobCards(arr,kind){
+return arr.map(function(job,i){
+return "<article class='record'><span class='status'>"+esc(job.status)+"</span><h3 style='margin-top:12px'>"+esc(job.title)+"</h3>"+
+"<p class='meta'>"+esc(job.meta)+"</p><div class='actions'>"+
+"<button class='btn btn-main btn-small' data-job='"+kind+"' data-index='"+i+"' data-action='aceitar'>Aceitar</button>"+
+"<button class='btn btn-small' data-job='"+kind+"' data-index='"+i+"' data-action='recusar'>Recusar</button></div></article>";
+}).join("");
+}
+function renderJobs(){
+el("lista-pedidos-maker").innerHTML=jobCards(makerJobs,"maker");
+el("lista-pedidos-modelador").innerHTML=jobCards(modelerJobs,"modelador");
+}
+el("form-modelador").addEventListener("submit",function(ev){
+ev.preventDefault();
+state.modeler={
+specialty:el("md-especialidade").value,programs:el("md-programas").value,
+formats:el("md-formatos").value,price:Number(el("md-preco").value)||0,license:el("md-licenca").value
+};
+renderModeler();
+toast("Perfil de modelador salvo e visível abaixo do formulário.");
+});
+function renderModeler(){
+var box=el("perfil-modelador");
+if(!state.modeler){box.innerHTML="";return}
+var m=state.modeler;
+box.innerHTML="<article class='record'><span class='status'>Seu perfil de modelador</span><h3 style='margin-top:12px'>Modelagem a partir de "+esc(m.specialty.toLowerCase())+"</h3>"+
+"<p class='meta'>Programas: "+esc(m.programs)+" · entrega "+esc(m.formats)+" · a partir de "+money(m.price)+"</p>"+
+"<p class='meta' style='margin-top:8px'>"+esc(m.license)+"</p>"+
+"<div class='actions'><button class='btn btn-small' id='btn-editar-modelador'>Editar</button>"+
+"<button class='btn btn-small btn-danger' id='btn-excluir-modelador'>Excluir perfil</button></div></article>";
+el("btn-editar-modelador").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});el("md-especialidade").focus()});
+el("btn-excluir-modelador").addEventListener("click",function(){state.modeler=null;renderModeler();toast("Perfil de modelador excluído da demonstração.")});
+}
+function renderPatterns(filter){
+var list=el("lista-padroes");list.innerHTML="";
+var q=(filter||"").toLowerCase();
+var shown=0;
+patterns.forEach(function(p){
+var hay=(p.name+" "+p.device+" "+p.material).toLowerCase();
+if(q&&hay.indexOf(q)===-1){return}
+shown++;
+var card=document.createElement("button");
+card.className="pattern";card.type="button";
+card.innerHTML="<span class='tag'>Padrão validado</span><h3>"+p.name+"</h3><p>"+p.device+"</p>"+
+"<p style='margin-top:8px'><b>Material:</b> "+p.material+"</p><p><b>Relatos:</b> "+p.report+"</p>"+
+"<div class='detail'><p>"+p.detail+"</p><p style='margin-top:8px'><b>Licença:</b> "+p.license+"</p>"+
+"<p style='margin-top:8px;font-weight:800;color:var(--violet)'>Toque de novo para fechar</p></div>";
+list.appendChild(card);
+});
+el("padroes-vazio").hidden=shown>0;
+}
+el("busca-padrao").addEventListener("input",function(){renderPatterns(this.value)});
+renderMakers();
+renderOrders();
+renderPrinters();
+renderJobs();
+renderPatterns("");
+seedChat();
+</script>
+</body>
+</html>
